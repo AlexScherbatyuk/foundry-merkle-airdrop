@@ -15,6 +15,8 @@ import {ScriptHelper} from "murky/script/common/ScriptHelper.sol";
 
 /**
  * @title MakeMerkle
+ * @author Alexander Scherbatyuk
+ *
  * @author Ciara Nightingale
  * @author Cyfrin
  *
@@ -42,25 +44,35 @@ contract MakeMerkle is Script, ScriptHelper {
 
     string private output;
 
-    /// @dev Returns the JSON path of the input file
-    // output file output ".values.some-address.some-amount"
+    /**
+     * @notice Get the JSON path of the input file
+     * @param i The index of the leaf node
+     * @param j The index of the type
+     * @return The JSON path of the input file
+     * @dev Returns the JSON path of the input file
+     * output file output ".values.some-address.some-amount"
+     */
     function getValuesByIndex(uint256 i, uint256 j) internal pure returns (string memory) {
         return string.concat(".values.", vm.toString(i), ".", vm.toString(j));
     }
 
-    /// @dev Generate the JSON entries for the output file
-    function generateJsonEntries(string memory _inputs, string memory _proof, string memory _root, string memory _leaf)
-        internal
-        pure
-        returns (string memory)
-    {
-        string memory result =
-            string.concat("{", "\"inputs\":", _inputs, ",", "\"proof\":", _proof, ",", "\"root\":\"", _root, "\",", "\"leaf\":\"", _leaf, "\"", "}");
+    /**
+     * @notice Generate the JSON entries for the output file
+     * @param _inputs The inputs for the output file
+     * @param _proof The proof for the output file
+     * @param _root The root for the output file
+     * @param _leaf The leaf for the output file
+     * @return The JSON entries for the output file
+     */
+    function generateJsonEntries(string memory _inputs, string memory _proof, string memory _root, string memory _leaf) internal pure returns (string memory) {
+        string memory result = string.concat("{", "\"inputs\":", _inputs, ",", "\"proof\":", _proof, ",", "\"root\":\"", _root, "\",", "\"leaf\":\"", _leaf, "\"", "}");
 
         return result;
     }
 
-    /// @dev Read the input file and generate the Merkle proof, then write the output file
+    /**
+     * @notice Read the input file and generate the Merkle proof, then write the output file
+     */
     function run() public {
         console.log("Generating Merkle Proof for %s", inputPath);
 
